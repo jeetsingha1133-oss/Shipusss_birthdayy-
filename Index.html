@@ -1,0 +1,568 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f5c0d5">
+<title>Shipuuuuu | Birthday World</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Poppins:wght@300;400;500;600;700&display=swap');
+
+:root {
+ --pink:#f5b9d1;
+ --deep:#bd477e;
+ --dark:#71324f;
+ --gold:#d7aa68;
+ --white:#fff8fc;
+}
+
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+ font-family:Poppins,sans-serif;
+ color:var(--dark);
+ background:linear-gradient(140deg,#fff7fa,#f9d8e6,#fff0f6);
+ min-height:100vh;
+ overflow-x:hidden;
+}
+button{font:inherit;cursor:pointer}
+.hidden{display:none!important}
+
+#hearts{
+ position:fixed;inset:0;
+ overflow:hidden;pointer-events:none;z-index:0;
+}
+.heart{
+ position:absolute;bottom:-40px;
+ animation:rise linear forwards;
+ opacity:.65;
+}
+@keyframes rise{
+ to{transform:translateY(-115vh) rotate(360deg);opacity:0}
+}
+
+.screen{
+ position:relative;z-index:1;
+ min-height:100vh;
+ display:flex;align-items:center;
+ justify-content:center;
+ padding:20px;
+}
+.card{
+ width:100%;max-width:440px;
+ padding:34px 23px;
+ text-align:center;
+ border-radius:28px;
+ background:rgba(255,255,255,.76);
+ border:1px solid white;
+ backdrop-filter:blur(18px);
+ box-shadow:0 20px 70px #a7477520;
+}
+.eyebrow{
+ font-size:10px;letter-spacing:4px;
+ color:var(--deep);font-weight:700;
+ text-transform:uppercase;
+}
+h1,h2,h3{font-family:"Playfair Display",serif}
+h1{font-size:clamp(38px,10vw,62px);color:#a93870;line-height:1.15;margin:17px 0}
+h2{font-size:32px;color:#a93870;margin:12px 0}
+p{font-size:14px;line-height:1.85;color:#81546b}
+
+.btn{
+ border:0;padding:14px 25px;
+ border-radius:50px;
+ background:linear-gradient(110deg,#dc6c9e,#a93670);
+ color:white;font-weight:600;
+ box-shadow:0 9px 25px #b746792c;
+ transition:.3s;
+}
+.btn:hover{transform:translateY(-3px)}
+.btn2{
+ border:1px solid #e8a9c4;
+ background:#fff5f9;color:#a93870;
+ padding:12px 21px;border-radius:40px;
+}
+input{
+ width:100%;padding:14px;
+ border:1px solid #edc0d3;
+ border-radius:14px;outline:none;
+ margin:15px 0;color:#783c59;
+ background:#fffafd;
+ text-align:center;
+ font-size:16px;
+}
+.spacer{height:20px}
+.main{max-width:920px;width:100%;margin:auto}
+header{
+ display:flex;justify-content:space-between;
+ align-items:center;padding:15px 5px 25px;
+}
+.logo{font:24px "Playfair Display";color:#a93870}
+.tag{font-size:10px;background:white;padding:9px 13px;border-radius:30px}
+
+.hero{
+ padding:55px 18px;border-radius:30px;
+ text-align:center;
+ background:radial-gradient(circle at 20% 20%,white,transparent 35%),
+ linear-gradient(135deg,#fce5ef,#f1b5d0);
+ box-shadow:0 20px 60px #ad47721c;
+}
+.hero p{max-width:490px;margin:auto}
+.actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:25px}
+
+.section{
+ margin-top:25px;padding:30px 20px;
+ background:#ffffffcf;border:1px solid white;
+ border-radius:26px;text-align:center;
+ box-shadow:0 12px 35px #b14d7810;
+}
+.section p{max-width:550px;margin:0 auto}
+.title{font-size:30px;color:#a93870;margin:12px 0}
+.big{font-size:80px;margin:20px 0}
+
+/* 3D GIFT */
+.gift-scene{
+ perspective:800px;
+ height:190px;display:flex;
+ align-items:center;justify-content:center;
+}
+.gift3d{
+ position:relative;width:120px;height:100px;
+ transform-style:preserve-3d;
+ transition:1s;
+ cursor:pointer;
+}
+.gift-body{
+ position:absolute;bottom:0;width:120px;height:75px;
+ background:linear-gradient(120deg,#d94f91,#a82e70);
+ border-radius:5px 5px 12px 12px;
+ box-shadow:0 15px 25px #b3417533;
+}
+.gift-body:after{
+ content:"";position:absolute;
+ left:48px;top:0;width:24px;height:100%;
+ background:#ffe3ad;
+}
+.gift-lid{
+ position:absolute;top:8px;left:-8px;
+ width:136px;height:25px;
+ background:linear-gradient(120deg,#ed8ab2,#c63f7e);
+ border-radius:7px;
+ transition:1s;
+ z-index:2;
+}
+.gift-lid:after{
+ content:"";position:absolute;
+ left:55px;width:24px;height:100%;
+ background:#ffe3ad;
+}
+.gift3d.open .gift-lid{
+ transform:translateY(-75px) rotateX(-35deg) rotateZ(-10deg);
+}
+.gift-bow{
+ position:absolute;top:-10px;left:44px;
+ width:32px;height:20px;z-index:3;
+ border:7px solid #ffe3ad;
+ border-radius:50%;
+}
+.gift3d.open{transform:rotateY(360deg)}
+
+/* GALLERY */
+.gallery{
+ display:grid;grid-template-columns:repeat(2,1fr);
+ gap:12px;margin-top:20px;
+}
+.photo{
+ border-radius:17px;overflow:hidden;
+ background:#f8d5e4;
+ border:1px solid white;
+}
+.photo img{
+ display:block;width:100%;height:190px;
+ object-fit:cover;
+}
+.photo small{
+ display:block;padding:10px;
+ color:#a13d6b;background:#fff7fb;
+}
+@media(min-width:650px){
+ .gallery{grid-template-columns:repeat(3,1fr)}
+}
+
+/* CAKE */
+.cake{
+ font-size:95px;display:inline-block;
+ cursor:pointer;transition:.4s;
+}
+.cake:hover{transform:scale(1.12)}
+
+/* LETTER */
+.letter{
+ margin-top:18px;padding:25px;
+ background:#fff6fa;border:1px solid #efbfd3;
+ border-radius:18px;text-align:left;
+}
+.letter p{margin:10px 0}
+
+/* MUSIC */
+.musicbox{
+ background:linear-gradient(135deg,#ffe8f1,#f5c1d7);
+ border-radius:20px;padding:22px;margin-top:18px;
+}
+.music-icon{font-size:42px}
+iframe{width:100%;height:200px;border:0;border-radius:14px;margin-top:15px}
+
+.final{
+ background:linear-gradient(135deg,#f8c5da,#fff1f7);
+ padding:30px;border-radius:22px;
+}
+footer{text-align:center;padding:35px 10px;font-size:12px;color:#a25a7b}
+
+#confetti{position:fixed;inset:0;pointer-events:none;z-index:10}
+</style>
+</head>
+
+<body>
+
+<div id="hearts"></div>
+<canvas id="confetti"></canvas>
+
+<!-- PASSWORD SCREEN -->
+<section class="screen" id="lock">
+ <div class="card">
+  <div class="eyebrow">A private little surprise</div>
+  <div class="big">🔐</div>
+  <h1>Welcome, Shipuuuuu</h1>
+  <p>A special birthday world is waiting for you.</p>
+  <p>Enter your secret password to unlock it.</p>
+  <input id="password" type="password" placeholder="Enter password">
+  <button class="btn" onclick="unlock()">Unlock My Surprise ♡</button>
+  <p id="error" style="color:#c23c70;margin-top:14px"></p>
+  <div class="spacer"></div>
+  <small>Made with love and creativity ✨</small>
+ </div>
+</section>
+
+<!-- WELCOME -->
+<section class="screen hidden" id="welcome">
+ <div class="card">
+  <div class="eyebrow">Your special day has arrived</div>
+  <div class="big">🎀</div>
+  <h1>It's Your Day!</h1>
+  <p>Shipuuuuu, your birthday universe is ready.</p>
+  <div class="spacer"></div>
+  <button class="btn" onclick="enter()">Enter Birthday World ✨</button>
+ </div>
+</section>
+
+<!-- MAIN -->
+<main class="screen hidden" id="main">
+<div class="main">
+
+<header>
+ <div class="logo">♡ Shipuuuuu</div>
+ <div class="tag">LUXURY BIRTHDAY EDITION</div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+ <div class="eyebrow">A day made for you</div>
+ <h1>Happy Birthday<br>Shipuuuuu! 💗</h1>
+ <p>
+  Today the world gets another reason to celebrate.
+  May your life always shine with happiness,
+  beautiful memories and endless possibilities.
+ </p>
+ <div class="actions">
+  <button class="btn" onclick="celebrate()">Celebrate 🎉</button>
+  <button class="btn2" onclick="go('giftSection')">Open Your Gift 🎁</button>
+ </div>
+</section>
+
+<!-- MUSIC -->
+<section class="section">
+ <div class="eyebrow">A melody for your day</div>
+ <h2 class="title">Birthday Music 🎵</h2>
+ <div class="musicbox">
+  <div class="music-icon">🎧</div>
+  <h3 style="margin:10px;color:#a93870">A Song for You</h3>
+  <p>Tap below to play your selected YouTube song.</p>
+  <div class="spacer"></div>
+  <button class="btn" onclick="playMusic()">Play Music ♫</button>
+  <div id="musicPlayer" class="hidden">
+   <iframe
+    src="https://www.youtube.com/embed/AsEeyYCG-7Q?autoplay=1"
+    title="Birthday music"
+    allow="autoplay; encrypted-media; picture-in-picture"
+    allowfullscreen>
+   </iframe>
+  </div>
+ </div>
+</section>
+
+<!-- GIFT -->
+<section class="section" id="giftSection">
+ <div class="eyebrow">A little surprise</div>
+ <h2 class="title">Your 3D Gift Box</h2>
+ <p>Touch the gift and discover what's inside.</p>
+
+ <div class="gift-scene">
+  <div class="gift3d" id="gift" onclick="openGift()">
+   <div class="gift-lid"></div>
+   <div class="gift-bow"></div>
+   <div class="gift-body"></div>
+  </div>
+ </div>
+
+ <p id="giftHint">Tap the gift box! 🎀</p>
+
+ <div id="giftMessage" class="hidden">
+  <h2>A Gift of Happiness 💝</h2>
+  <p>
+   May life give you countless beautiful moments,
+   unexpected adventures and reasons to smile.
+  </p>
+ </div>
+</section>
+
+<!-- ANIME GALLERY -->
+<section class="section">
+ <div class="eyebrow">A dreamy little gallery</div>
+ <h2 class="title">Six Little Love Scenes 🌸</h2>
+ <p>Anime-inspired moments in a pink dreamy world.</p>
+
+ <div class="gallery">
+
+  <div class="photo">
+   <img src="https://image.pollinations.ai/prompt/anime%20romantic%20couple%20under%20pink%20cherry%20blossom%20trees%20dreamy%20cinematic%20soft%20pastel%20art?width=600&height=600&nologo=true" alt="Anime cherry blossom scene">
+   <small>🌸 Under the Blossoms</small>
+  </div>
+
+  <div class="photo">
+   <img src="https://image.pollinations.ai/prompt/cute%20anime%20couple%20watching%20pink%20sunset%20together%20romantic%20pastel%20sky%20beautiful%20illustration?width=600&height=600&nologo=true" alt="Anime sunset">
+   <small>🌅 Golden Memories</small>
+  </div>
+
+  <div class="photo">
+   <img src="https://image.pollinations.ai/prompt/anime%20couple%20walking%20in%20rain%20with%20transparent%20pink%20umbrella%20romantic%20soft%20art?width=600&height=600&nologo=true" alt="Anime rainy day">
+   <small>☔ Rainy Day Magic</small>
+  </div>
+
+  <div class="photo">
+   <img src="https://image.pollinations.ai/prompt/anime%20romantic%20couple%20looking%20at%20stars%20under%20night%20sky%20dreamy%20purple%20pink%20art?width=600&height=600&nologo=true" alt="Anime starry night">
+   <small>🌙 Starry Night</small>
+  </div>
+
+  <div class="photo">
+   <img src="https://image.pollinations.ai/prompt/cute%20anime%20couple%20in%20beautiful%20flower%20garden%20pink%20roses%20soft%20romantic%20illustration?width=600&height=600&nologo=true" alt="Anime flower garden">
+   <small>🌷 Garden of Dreams</small>
+  </div>
+
+  <div class="photo">
+   <img src="https://image.pollinations.ai/prompt/anime%20couple%20watching%20fireworks%20romantic%20pink%20purple%20night%20sky%20beautiful%20cinematic%20art?width=600&height=600&nologo=true" alt="Anime fireworks">
+   <small>🎆 A Magical Night</small>
+  </div>
+
+ </div>
+ <p style="font-size:11px;margin-top:15px">
+  Internet connection is needed to load the anime artwork.
+ </p>
+</section>
+
+<!-- CAKE -->
+<section class="section">
+ <div class="eyebrow">Make a wish</div>
+ <h2 class="title">Birthday Cake 🎂</h2>
+ <p>Tap the cake to blow out the candle!</p>
+ <div class="big cake" id="cake" onclick="blow()">🎂</div>
+ <p id="cakeMessage">Your special wish is waiting ✨</p>
+</section>
+
+<!-- LETTER -->
+<section class="section">
+ <div class="eyebrow">A message from the heart</div>
+ <h2 class="title">Your Birthday Letter 💌</h2>
+ <p>Some wishes are better when written down.</p>
+ <div class="spacer"></div>
+ <button class="btn" onclick="readLetter()">Open Letter</button>
+
+ <div id="letter" class="letter hidden">
+  <h3 style="color:#a93870">Dear Shipuuuuu, 💗</h3>
+  <p>First of all, a very happy birthday to you!</p>
+  <p>
+   May this year bring you new opportunities,
+   beautiful adventures and everything you've
+   been dreaming about.
+  </p>
+  <p>
+   Keep smiling, keep believing in yourself
+   and never stop being the wonderful person
+   you are.
+  </p>
+  <p>
+   I hope this little digital surprise makes
+   your birthday a little more special.
+  </p>
+  <p style="text-align:right">
+   With lots of love and best wishes ♡
+  </p>
+ </div>
+</section>
+
+<!-- FINAL -->
+<section class="section">
+ <div class="eyebrow">The final surprise</div>
+ <h2 class="title">One More Thing... 👑</h2>
+ <div class="final">
+  <div class="big">💗</div>
+  <h2>Keep Shining!</h2>
+  <p>
+   Your story is beautiful, and there are
+   so many wonderful chapters still waiting
+   to be written.
+  </p>
+  <div class="spacer"></div>
+  <button class="btn" onclick="finalSurprise()">
+   Reveal Final Surprise ✨
+  </button>
+  <div id="finalMessage" class="hidden">
+   <h2 style="margin-top:22px">Happy Birthday, Shipuuuuu! 🎂</h2>
+   <p>May your smile never run out of reasons. 💕</p>
+   <div class="big">🌸 🦋 🎀</div>
+  </div>
+ </div>
+</section>
+
+<footer>
+ Created with ♡ and a little bit of code.
+ <br>SHIPUUUUU'S BIRTHDAY WORLD • 2026
+</footer>
+
+</div>
+</main>
+
+<script>
+const PASSWORD="SHIPUU2026";
+
+function unlock(){
+ const value=document.getElementById('password').value;
+
+ if(value===PASSWORD){
+  document.getElementById('lock').classList.add('hidden');
+  document.getElementById('welcome').classList.remove('hidden');
+  document.getElementById('error').textContent='';
+ }else{
+  document.getElementById('error').textContent='Incorrect password. Try again 💗';
+ }
+}
+
+document.getElementById('password').addEventListener('keydown',e=>{
+ if(e.key==='Enter')unlock();
+});
+
+function enter(){
+ document.getElementById('welcome').classList.add('hidden');
+ document.getElementById('main').classList.remove('hidden');
+ celebrate();
+}
+
+function go(id){
+ document.getElementById(id).scrollIntoView({behavior:'smooth'});
+}
+
+let opened=false;
+function openGift(){
+ if(opened)return;
+ opened=true;
+ document.getElementById('gift').classList.add('open');
+ document.getElementById('giftHint').textContent='Your surprise is here! 💗';
+ document.getElementById('giftMessage').classList.remove('hidden');
+ celebrate();
+}
+
+let candle=false;
+function blow(){
+ if(candle)return;
+ candle=true;
+ document.getElementById('cake').textContent='🍰';
+ document.getElementById('cakeMessage').textContent=
+ 'Wish made! May it come true. ✨';
+ celebrate();
+}
+
+function readLetter(){
+ document.getElementById('letter').classList.remove('hidden');
+ document.getElementById('letter').scrollIntoView({
+  behavior:'smooth',block:'center'
+ });
+}
+
+function playMusic(){
+ const player=document.getElementById('musicPlayer');
+ player.classList.remove('hidden');
+ player.scrollIntoView({behavior:'smooth',block:'center'});
+}
+
+function finalSurprise(){
+ document.getElementById('finalMessage').classList.remove('hidden');
+ celebrate();
+}
+
+function celebrate(){
+ const canvas=document.getElementById('confetti');
+ const ctx=canvas.getContext('2d');
+ canvas.width=innerWidth;
+ canvas.height=innerHeight;
+
+ let particles=[];
+ for(let i=0;i<150;i++){
+  particles.push({
+   x:Math.random()*canvas.width,
+   y:-Math.random()*canvas.height,
+   s:Math.random()*7+3,
+   v:Math.random()*4+2,
+   r:Math.random()*6
+  });
+ }
+
+ let frames=0;
+ function draw(){
+  ctx.clearRect(0,0,canvas.width,canvas.height);
+  particles.forEach(p=>{
+   p.y+=p.v;
+   p.x+=Math.sin(p.y*.02);
+   p.r+=.04;
+   ctx.save();
+   ctx.translate(p.x,p.y);
+   ctx.rotate(p.r);
+   ctx.fillStyle=['#e65c9c','#f5b6d1','#e8c27e','#ffffff'][Math.floor(Math.random()*4)];
+   ctx.fillRect(-p.s/2,-p.s/2,p.s,p.s);
+   ctx.restore();
+  });
+  particles=particles.filter(p=>p.y<canvas.height+20);
+  frames++;
+  if(particles.length&&frames<250)requestAnimationFrame(draw);
+  else ctx.clearRect(0,0,canvas.width,canvas.height);
+ }
+ requestAnimationFrame(draw);
+}
+
+function hearts(){
+ const area=document.getElementById('hearts');
+ setInterval(()=>{
+  let el=document.createElement('span');
+  el.className='heart';
+  el.textContent=['♡','♥','✦','🌸','✨'][Math.floor(Math.random()*5)];
+  el.style.left=Math.random()*100+'%';
+  el.style.fontSize=(12+Math.random()*19)+'px';
+  el.style.animationDuration=(7+Math.random()*8)+'s';
+  area.appendChild(el);
+  setTimeout(()=>el.remove(),16000);
+ },700);
+}
+hearts();
+</script>
+</body>
+</html>
